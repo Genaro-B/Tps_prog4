@@ -1,0 +1,196 @@
+TP N°6 - React Router + CRUD Multipágina
+
+Objetivo general:
+Convertir la aplicación actual en una app multipágina utilizando React Router y mantener funcionando el CRUD completo conectado al backend FastAPI.
+
+Tecnologías utilizadas:
+- React
+- TypeScript
+- React Router DOM v6
+- Context API
+- useReducer
+- FastAPI
+- PostgreSQL
+
+IMPORTANTE:
+Usar react-router-dom versión 6.
+
+Instalación:
+npm install react-router-dom@6
+
+Estructura esperada:
+
+src/
+│
+├── components/
+│   ├── ParticipanteCard.tsx
+│   ├── Formulario.tsx
+│   └── Navbar.tsx
+│
+├── context/
+│   ├── ParticipantesContext.tsx
+│   └── FiltrosContext.tsx
+│
+├── pages/
+│   ├── HomePage.tsx
+│   ├── NuevoParticipantePage.tsx
+│   └── EditarParticipantePage.tsx
+│
+├── types/
+│   └── Participante.ts
+│
+├── App.tsx
+└── main.tsx
+
+Rutas obligatorias:
+
+1. HomePage
+Ruta:
+/
+
+Función:
+- Mostrar listado de participantes.
+- Mostrar cards.
+- Botón para crear nuevo participante.
+- Acceso a editar y eliminar.
+
+2. NuevoParticipantePage
+Ruta:
+ /nuevo
+
+Función:
+- Mostrar formulario vacío.
+- Crear participante.
+- Navegar al Home luego del éxito.
+
+3. EditarParticipantePage
+Ruta:
+ /editar/:id
+
+Función:
+- Obtener ID desde useParams.
+- Buscar participante seleccionado.
+- Cargar formulario con datos.
+- Editar participante.
+- Navegar al Home luego del éxito.
+
+Configuración Router:
+
+main.tsx
+
+Debe envolver App con BrowserRouter.
+
+Ejemplo:
+
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+import App from './App';
+
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+);
+
+App.tsx
+
+Debe definir las rutas.
+
+Ejemplo:
+
+import { Routes, Route } from 'react-router-dom';
+import HomePage from './pages/HomePage';
+import NuevoParticipantePage from './pages/NuevoParticipantePage';
+import EditarParticipantePage from './pages/EditarParticipantePage';
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/nuevo" element={<NuevoParticipantePage />} />
+      <Route path="/editar/:id" element={<EditarParticipantePage />} />
+    </Routes>
+  );
+}
+
+export default App;
+
+Hooks obligatorios:
+- useNavigate
+- useParams
+- useContext
+- useReducer
+- useEffect
+
+Context API:
+Debe existir:
+- ParticipantesProvider
+- FiltrosProvider
+
+ParticipantesContext:
+Debe manejar:
+- participantes
+- loading
+- error
+- selectedParticipante
+
+Funciones:
+- agregarParticipante
+- editarParticipante
+- eliminarParticipante
+- recargarParticipantes
+- seleccionarParticipante
+
+CRUD requerido:
+
+GET:
+Obtener participantes desde backend.
+
+POST:
+Crear participante.
+
+PATCH:
+Editar participante.
+
+DELETE:
+Eliminar participante.
+
+Backend:
+FastAPI + PostgreSQL.
+
+Backend URL:
+http://localhost:8000
+
+Endpoint:
+http://localhost:8000/participantes
+
+Base de datos:
+PostgreSQL
+
+DATABASE_URL ejemplo:
+postgresql://postgres:1234@localhost:5432/tps_prog4
+
+Frontend:
+Vite debe correr en:
+http://localhost:5173
+
+Backend:
+FastAPI debe correr en:
+http://127.0.0.1:8000
+
+CORS:
+Debe permitir:
+- localhost:5173
+- 127.0.0.1:5173
+
+Navbar:
+Agregar navegación usando Link:
+- Home
+- Nuevo Participante
+
+Responsive:
+Agregar menú burger responsive como tarea complementaria.
+
+Resultado esperado:
+Aplicación multipágina funcionando con React Router, Context API y CRUD completo conectado al backend FastAPI + PostgreSQL.

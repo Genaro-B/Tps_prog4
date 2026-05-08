@@ -1,0 +1,23 @@
+# Node
+node_modules/
+Frontend/node_modules/
+Frontend/dist/
+Frontend/.env
+Frontend/.DS_Store
+Frontend/package-lock.json
+
+# Python
+Backend/__pycache__/
+Backend/.venv/
+Backend/.env
+Backend/*.sqlite3
+
+# General
+*.pyc
+*.pyo
+*.log
+.DS_Store
+.env
+.vscode/
+.idea/
+*.swp
