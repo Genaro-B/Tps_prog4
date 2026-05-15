@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useReducer, type ReactNode } from 'react';
 import type { Participante, ParticipanteFormData } from '../types/Participante';
+import Cookies from 'js-cookie';
 
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000';
 const ENDPOINT = `${API_URL}/participantes`;
@@ -107,7 +108,12 @@ export const ParticipantesProvider = ({ children }: { children: ReactNode }) => 
     dispatch({ type: 'LOAD_START' });
 
     try {
-      const response = await fetch(ENDPOINT);
+      const token = Cookies.get('token');
+      const headers: Record<string, string> = {};
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
+      const response = await fetch(ENDPOINT, { headers });
       if (!response.ok) {
         throw new Error('Error al cargar participantes');
       }
@@ -135,9 +141,14 @@ export const ParticipantesProvider = ({ children }: { children: ReactNode }) => 
     };
 
     try {
+      const token = Cookies.get('token');
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
       const response = await fetch(ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify(payload),
       });
 
@@ -175,9 +186,14 @@ export const ParticipantesProvider = ({ children }: { children: ReactNode }) => 
 
     try {
       console.log('[editarParticipante] Enviando PATCH a', `${ENDPOINT}/${id}`, payload);
+      const token = Cookies.get('token');
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
       const response = await fetch(`${ENDPOINT}/${id}`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify(payload),
       });
 
@@ -212,8 +228,14 @@ export const ParticipantesProvider = ({ children }: { children: ReactNode }) => 
     dispatch({ type: 'LOAD_START' });
 
     try {
+      const token = Cookies.get('token');
+      const headers: Record<string, string> = {};
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
       const response = await fetch(`${ENDPOINT}/${id}`, {
         method: 'DELETE',
+        headers,
       });
 
       if (!response.ok) {

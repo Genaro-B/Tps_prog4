@@ -12,3 +12,7 @@ alembic                # Para migraciones (crucial si tu UML cambia)
 # Utilidades
 python-dotenv
 email-validator
+
+# Autenticación
+pyjwt
+bcrypt

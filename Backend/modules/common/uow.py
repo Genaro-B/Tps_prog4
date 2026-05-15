@@ -4,7 +4,7 @@ from types import TracebackType
 from core.database import engine # O donde tengas tu engine de SQLModel
 # Importamos los repositorios de cada módulo
 from modules.Participantes.repository import ParticipanteRepository
-# from modules.categoria.repository import CategoriaRepository # Ejemplo para otros módulos
+from modules.Auth.repository import AuthRepository
 
 class UnitOfWork:
     def __init__(self, session: Session):
@@ -15,7 +15,7 @@ class UnitOfWork:
         # Inyectamos la misma sesión en todos los repositorios
         # Esto garantiza que todos operen bajo la misma transacción
         self.participantes = ParticipanteRepository(self.session)
-        # self.categorias = CategoriaRepository(self.session)
+        self.auth = AuthRepository(self.session)
 
     def __enter__(self):
         """Preparamos el context manager."""

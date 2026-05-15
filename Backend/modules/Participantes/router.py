@@ -4,6 +4,8 @@ from core.database import get_session
 from .service import ParticipanteService
 from .schemas import ParticipanteRead, ParticipanteCreate, ParticipanteUpdate
 from modules.common.uow import UnitOfWork
+from modules.Auth.utils import get_current_user, require_roles
+from modules.Auth.models import UsuariosDB
 
 router = APIRouter(prefix="/participantes", tags=["Participantes"])
 
@@ -15,7 +17,8 @@ def get_uow(session: Session = Depends(get_session)):
 def read_participantes(
     skip: int = 0, 
     limit: int = 100, 
-    uow: UnitOfWork = Depends(get_uow)
+    uow: UnitOfWork = Depends(get_uow),
+    _: UsuariosDB = Depends(require_roles(["ADMIN", "CONSULTA"]))
 ):
     """Obtiene todos los participantes activos con paginación."""
     service = ParticipanteService(uow)
@@ -25,7 +28,8 @@ def read_participantes(
 def read_all_participantes(
     skip: int = 0,
     limit: int = 100,
-    uow: UnitOfWork = Depends(get_uow)
+    uow: UnitOfWork = Depends(get_uow),
+    _: UsuariosDB = Depends(require_roles(["ADMIN", "CONSULTA"]))
 ):
     """Obtiene todos los participantes, incluidos los borrados lógicamente."""
     service = ParticipanteService(uow)
@@ -34,7 +38,8 @@ def read_all_participantes(
 @router.get("/{participante_id}", response_model=ParticipanteRead)
 def read_participante(
     participante_id: int, 
-    uow: UnitOfWork = Depends(get_uow)
+    uow: UnitOfWork = Depends(get_uow),
+    _: UsuariosDB = Depends(require_roles(["ADMIN", "CONSULTA"]))
 ):
     """Obtiene un participante específico por ID."""
     service = ParticipanteService(uow)
@@ -47,7 +52,11 @@ def read_participante(
     return participante
 
 @router.post("/", response_model=ParticipanteRead, status_code=status.HTTP_201_CREATED)
-def create_participante(data: ParticipanteCreate, uow: UnitOfWork = Depends(get_uow)):
+def create_participante(
+    data: ParticipanteCreate,
+    uow: UnitOfWork = Depends(get_uow),
+    _: UsuariosDB = Depends(require_roles(["ADMIN"]))
+):
     """Crea un nuevo participante.""" 
     service = ParticipanteService(uow)
     # El service se encarga de validar si el email ya existe, etc.
@@ -57,7 +66,8 @@ def create_participante(data: ParticipanteCreate, uow: UnitOfWork = Depends(get_
 def update_participante(
     participante_id: int, 
     data: ParticipanteUpdate, 
-    uow: UnitOfWork = Depends(get_uow)
+    uow: UnitOfWork = Depends(get_uow),
+    _: UsuariosDB = Depends(require_roles(["ADMIN"]))
 ):
     """Actualiza parcialmente un participante."""
     service = ParticipanteService(uow)
@@ -72,7 +82,8 @@ def update_participante(
 @router.delete("/{participante_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_participante(
     participante_id: int, 
-    uow: UnitOfWork = Depends(get_uow)
+    uow: UnitOfWork = Depends(get_uow),
+    _: UsuariosDB = Depends(require_roles(["ADMIN"]))
 ):
     """Eliminado lógico de un participante."""
     service = ParticipanteService(uow)

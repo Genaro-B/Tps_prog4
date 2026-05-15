@@ -1,5 +1,6 @@
 import type { Participante } from "../types/Participante";
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 interface TarjetaProps {
   participante: Participante;
@@ -10,6 +11,7 @@ interface TarjetaProps {
 export const TarjetaParticipante = ({ participante, onEliminar, onEditar }: TarjetaProps) => {
   const { id, nombre, email, pais, modalidad, tecnologias, nivel } = participante;
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   // Esquema de colores según el nivel
   const obtenerColorNivel = (nivel: string) => {
@@ -54,9 +56,9 @@ export const TarjetaParticipante = ({ participante, onEliminar, onEditar }: Tarj
         </p>
       </div>
 
-      {(onEliminar || onEditar) && (
+      {(user?.rol === 'ADMIN' && (onEliminar || onEditar)) && (
         <div className="pt-4 mt-4 border-t border-slate-100 flex flex-col gap-3">
-          {onEditar && (
+          {user?.rol === 'ADMIN' && onEditar && (
             <button
               type="button"
               onClick={() => {
@@ -68,7 +70,7 @@ export const TarjetaParticipante = ({ participante, onEliminar, onEditar }: Tarj
               Editar
             </button>
           )}
-          {onEliminar && (
+          {user?.rol === 'ADMIN' && onEliminar && (
             <button type="button"
               onClick={() => {
                 if (window.confirm(`¿Eliminar a ${nombre} de la lista?`)) {

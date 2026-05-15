@@ -1,8 +1,9 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from sqlmodel import SQLModel
+from sqlmodel import SQLModel, Session
 from modules.Participantes.router import router as participante_router
+from modules.Auth.router import router as auth_router
 from core.database import engine
 
 # Definición del Lifespan
@@ -10,6 +11,14 @@ from core.database import engine
 async def lifespan(app: FastAPI):
     # --- Lógica de Inicio (Startup) ---
     SQLModel.metadata.create_all(engine) # Creación de tablas
+
+    # Seed de usuarios por defecto
+    from modules.Auth.service import AuthService
+    from modules.common.uow import UnitOfWork
+    with Session(engine) as session:
+        uow = UnitOfWork(session)
+        service = AuthService(uow)
+        service.seed_default_users()
     
     yield  # Acá vive la app.
     
@@ -31,6 +40,7 @@ app.add_middleware(
 )
 
 app.include_router(participante_router)
+app.include_router(auth_router)
 
 @app.get("/")
 def read_root():

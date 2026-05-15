@@ -219,7 +219,7 @@ export const Formulario = () => {
         {/* Checkbox de Términos */}
         <div className="flex items-center gap-2 mt-4 p-3 bg-white rounded-lg border border-slate-200">
             <input type="checkbox" id="terminos" name="aceptaTerminos" checked={formData.aceptaTerminos} onChange={handleChange} />
-            <label htmlFor="terminos" className="text-sm text-slate-600"> Acepto los términos y condiciones </label>
+            <label htmlFor="terminos" className="text-sm text-slate-600"> Acepta los términos y condiciones </label>
         </div>
         
         <div className="flex flex-col gap-3">
